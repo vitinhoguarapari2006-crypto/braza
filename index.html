@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0D0D" />
+  <meta name="description" content="BRAZA — Sistema de custos e precificação à prova de prejuízo" />
+  <title>BRAZA · Custos & Precificação</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BRAZA" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ====================== TELA DE LOGIN / CADASTRO ====================== -->
+  <div id="auth" class="auth hidden">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FF6B00"/><stop offset="1" stop-color="#FF4500"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="#1A1A1A" stroke="#333"/>
+        <path d="M32 14c5 5 2 9 4 13 1.5 3 6 3 6 9a12 12 0 0 1-24 0c0-5 3-7 5-10 1.6-2.4 1-5 4-12z"
+              fill="url(#g)"/>
+        <path d="M32 30c2 2 1 4 2 6 .8 1.6 3 1.6 3 4.5a5 5 0 0 1-10 0c0-2.4 1.6-3.2 2.6-4.8.9-1.4.6-2.6 2.4-5.7z" fill="#0D0D0D" opacity=".55"/>
+      </svg>
+      <h1>BRAZA</h1>
+      <p>Custos & precificação sem prejuízo</p>
+    </div>
+
+    <div class="card">
+      <div class="seg" id="authSeg">
+        <button data-mode="login" class="active">Entrar</button>
+        <button data-mode="signup">Criar conta</button>
+      </div>
+
+      <form id="authForm" class="stack" style="margin-top:16px" autocomplete="on">
+        <label class="field">
+          <span class="lbl">E-mail</span>
+          <input type="email" id="authEmail" inputmode="email" autocomplete="email" required placeholder="voce@email.com" />
+        </label>
+        <label class="field" id="pwWrap">
+          <span class="lbl">Senha</span>
+          <input type="password" id="authPass" autocomplete="current-password" required minlength="6" placeholder="mínimo 6 caracteres" />
+        </label>
+        <button type="submit" class="btn primary block" id="authSubmit">Entrar</button>
+        <button type="button" class="btn ghost block small" id="forgotBtn">Esqueci minha senha</button>
+        <p class="tiny dim center" id="authMsg"></p>
+      </form>
+    </div>
+    <p class="tiny dim center mt4" style="max-width:340px">
+      Seus dados ficam no seu projeto Supabase, sincronizados entre celular, tablet e PC.
+    </p>
+  </div>
+
+  <!-- ====================== TELA DE CONFIGURAÇÃO INICIAL ================= -->
+  <div id="setup" class="auth hidden">
+    <div class="card" style="max-width:440px;width:100%">
+      <h2 style="font-size:22px">⚙️ Conectar ao Supabase</h2>
+      <p class="muted small mt2">Cole a URL e a chave pública (anon) do seu projeto. Elas ficam salvas só neste aparelho.</p>
+      <form id="setupForm" class="stack" style="margin-top:16px">
+        <label class="field"><span class="lbl">Supabase URL</span>
+          <input id="supaUrl" placeholder="https://xxxx.supabase.co" required /></label>
+        <label class="field"><span class="lbl">Anon / Publishable key</span>
+          <input id="supaKey" placeholder="eyJhbGci..." required /></label>
+        <button class="btn primary block">Salvar e continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =============================== APP ================================= -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 14c5 5 2 9 4 13 1.5 3 6 3 6 9a12 12 0 0 1-24 0c0-5 3-7 5-10 1.6-2.4 1-5 4-12z" fill="#FF5400"/>
+        </svg>
+        <h1>BRA<span class="spark">Z</span>A</h1>
+      </div>
+      <span class="grow"></span>
+      <span id="syncDot" class="badge ember" title="Sincronizado"><span class="dot"></span>sync</span>
+    </header>
+
+    <main class="screen-wrap" id="screenRoot"><!-- renderizado por JS --></main>
+
+    <button class="fab hidden" id="fab" aria-label="Adicionar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <nav class="bottomnav" id="bottomnav">
+      <button class="navbtn active" data-screen="painel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h8V3H3zM13 21h8V3h-8zM3 21h8v-6H3z"/></svg>
+        <span>Painel</span>
+      </button>
+      <button class="navbtn" data-screen="insumos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+        <span>Insumos</span>
+      </button>
+      <button class="navbtn" data-screen="produtos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+        <span>Produtos</span>
+      </button>
+      <button class="navbtn" data-screen="custos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Custos</span>
+      </button>
+      <button class="navbtn" data-screen="mais">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts"></div>
+  <div id="offlinePill"></div>
+
+  <!-- Supabase JS (UMD) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW falhou', e); });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BRAZA · Testes de cálculo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#0D0D0D; color:#F5F5F5; padding:24px; max-width:760px; margin:auto; }
+    h1 { color:#FF4500; }
+    .sum { font-size:18px; font-weight:700; margin:12px 0; }
+    .ok { color:#22C55E; } .bad { color:#EF4444; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+    td, th { border-bottom:1px solid #2A2A2A; padding:8px; text-align:left; }
+    .pill { padding:2px 8px; border-radius:999px; font-weight:700; font-size:12px; }
+    .pill.ok { background:rgba(34,197,94,.15); } .pill.bad { background:rgba(239,68,68,.15); }
+    code { color:#FF6B00; }
+  </style>
+</head>
+<body>
+  <h1>BRAZA · Testes de cálculo</h1>
+  <p>Valida as fórmulas críticas (markup divisor, perda, encargos, CMV, ponto de equilíbrio) contra os exemplos do prompt.</p>
+  <div class="sum" id="sum"></div>
+  <table><thead><tr><th>Teste</th><th>Esperado</th><th>Obtido</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+  <script src="js/calc.js"></script>
+  <script>
+    var r = BRAZA_CALC.runSelfTests();
+    document.getElementById('sum').innerHTML = r.failed
+      ? '<span class="bad">' + r.passed + ' OK · ' + r.failed + ' falhas</span>'
+      : '<span class="ok">✓ Todos os ' + r.passed + ' testes passaram</span>';
+    document.getElementById('rows').innerHTML = r.results.map(function (t) {
+      return '<tr><td>' + t.nome + '</td><td><code>' + t.esperado + '</code></td><td><code>' + t.obtido + '</code></td>' +
+        '<td><span class="pill ' + (t.ok ? 'ok' : 'bad') + '">' + (t.ok ? 'OK' : 'FALHOU') + '</span></td></tr>';
+    }).join('');
+  </script>
+</body>
+</html>
